@@ -1,0 +1,114 @@
+// Measure
+Beds 2022 =
+CALCULATE([Total Beds], Dim_Temps[Annee] = 2022)
+
+// Measure
+Beds 2023 =
+CALCULATE([Total Beds], Dim_Temps[Annee] = 2023)
+
+// Measure
+Beds 2024 =
+CALCULATE([Total Beds], Dim_Temps[Annee] = 2024)
+
+// Measure
+Doctors 2022 =
+CALCULATE([Total Doctors], Dim_Temps[Annee] = 2022)
+
+// Measure
+Doctors 2023 =
+CALCULATE([Total Doctors], Dim_Temps[Annee] = 2023)
+
+// Measure
+Doctors 2024 =
+CALCULATE([Total Doctors], Dim_Temps[Annee]= 2024)
+
+// Measure
+Beds Δ (abs) =
+[Beds] - [Beds PY]
+
+// Measure
+Beds Δ % =
+DIVIDE([Beds] - [Beds PY] , [Beds PY] ,0)
+
+// Measure
+Doctors Δ (abs) =
+[Doctors] - [Doctors PY]
+
+// Measure
+Value Sum =
+SUM ( Fact_HealthIndicators[Value] )
+
+// Measure
+Beds =
+CALCULATE ( [Value Sum], TREATAS ( { "BED" }, Dim_Metric[MetricCode] ) )
+
+// Measure
+Doctors =
+CALCULATE ( [Value Sum], TREATAS ( { "DOC" }, Dim_Metric[MetricCode] ) )
+
+// Measure
+Beds PY =
+CALCULATE([Beds],DATEADD(Dim_Temps[YearDate],-1,YEAR))
+
+// Measure
+Doctors PY =
+CALCULATE([Doctors],DATEADD(Dim_Temps[YearDate],-1,YEAR))
+
+// Measure
+Doctors Δ % =
+DIVIDE([Doctors] - [Doctors PY] , [Doctors PY] ,0)
+
+// Measure
+Beds per Doctor =
+DIVIDE([Total Beds], [Total Doctors])
+
+// Measure
+Doctors (N-1) =
+CALCULATE(
+    [Total Doctors],
+    DATEADD(Dim_Temps[YearDate],-1,YEAR))
+
+// Measure
+Total Beds =
+CALCULATE(
+    SUM(Fact_HealthIndicators[Value]),
+    Dim_Metric[MetricCode] = "BED"
+)
+
+// Measure
+Total Doctors =
+CALCULATE(
+    SUM(Fact_HealthIndicators[Value]),
+    Dim_Metric[MetricCode] = "DOC"
+)
+
+// Measure
+KPI Value =
+VAR _sel =COALESCE( SELECTEDVALUE ( 'Paramètre'[Paramètre] ), "Beds") 
+RETURN
+SWITCH(
+    _sel,
+    "Beds", [Beds],
+    "Beds PY", [Beds PY],
+    "Beds Δ (abs)", [Beds Δ (abs)],
+    "Beds Δ %", [Beds Δ %],
+    "Doctors", [Doctors],
+    "Doctors PY", [Doctors PY],
+    "Doctors Δ (abs)", [Doctors Δ (abs)],
+    "Doctors Δ %", [Doctors Δ %],
+    "Beds per Doctor", DIVIDE( [Beds], [Doctors], 0 ),   
+    BLANK()
+)
+
+// Measure
+Doctors Δ %% =
+DIVIDE( [Doctors]- [Doctors PY] ,[Doctors PY]  )
+
+// Measure
+Top 5 Value =
+[KPI Value]
+
+// Measure
+BEDS (N-1) =
+CALCULATE([Total Beds],DATEADD( Dim_Temps[YearDate],-1,YEAR))
+

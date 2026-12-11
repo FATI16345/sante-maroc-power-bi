@@ -1,0 +1,20 @@
+// Table : Dim_Temps
+YearDate =
+DATE ( Dim_Temps[Annee], 1, 1 )
+
+// Table : Dim_Region_stg
+Niveau =
+IF(Dim_Region_stg[RegionKey] IN {8,19,26,30,40,44,56,58,71,82,83,104}, "Région", "Province")
+
+// Table : Fact_HealthIndicators
+Donnee fiable =
+IF(Fact_HealthIndicators[ObsID] IN {3725,3766}, "Non", "Oui")
+
+// Table : vw_HealthSummary
+Garder =
+IF(vw_HealthSummary[RegionName] IN {"Beni Mellal - Khenifra","Casablanca- Settat","Dakhla - Oued Ed-Dahab","Drâa-Tafilalet","Fes - Meknes","Guelmim - Oued Noun","L'Oriental","Laâyoune - Sakia El Hamra","Marrakech - Safi","Rabat - Sale - Kenitra","Souss - Massa","Tanger - Tetouan - Al Hoceima"} && NOT(vw_HealthSummary[RegionName] IN {"Casablanca- Settat","Dakhla - Oued Ed-Dahab"} && vw_HealthSummary[Annee] = 2023 && vw_HealthSummary[Attribut] = "Doctors"), "Oui", "Non")
+
+// Table : Fact_HealthIndicators
+RegionKeyStg =
+IF(Fact_HealthIndicators[RegionKey] = 54, 104, Fact_HealthIndicators[RegionKey])
+
